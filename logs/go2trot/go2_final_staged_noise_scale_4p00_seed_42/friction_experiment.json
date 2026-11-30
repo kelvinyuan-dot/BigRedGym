@@ -1,0 +1,2556 @@
+{
+  "experiment_name": "go2_final_staged_noise_scale_4p00_seed_42",
+  "task": "go2trot",
+  "seed": 42,
+  "friction_range": [
+    1.25,
+    1.25
+  ],
+  "applied_friction_range": [
+    1.25,
+    1.25
+  ],
+  "friction_only": false,
+  "noise_scale": 4.0,
+  "observation_noise": {
+    "distribution": "gaussian",
+    "default_std": {
+      "base_ang_vel": 0.01,
+      "projected_gravity": 0.1,
+      "dof_pos_obs": 0.01,
+      "dof_vel": 0.005
+    },
+    "effective_std": {
+      "base_ang_vel": 0.04,
+      "projected_gravity": 0.4,
+      "dof_pos_obs": 0.04,
+      "dof_vel": 0.02
+    }
+  },
+  "gait_rewards_enabled": false,
+  "max_iterations": 400,
+  "rollout_size": 16384,
+  "num_envs": 64,
+  "device": "cpu",
+  "backend": "mujoco",
+  "train_pushes_enabled": false,
+  "friction_resampling": "once per simulated environment at startup",
+  "env_config": {
+    "asset": {
+      "disable_gravity": false,
+      "disable_motors": false,
+      "end_effector_names": [
+        "foot"
+      ],
+      "file": "{GYM_ROOT_DIR}/resources/robots/go2/urdf/go2.urdf",
+      "fix_base_link": false,
+      "foot_name": "foot",
+      "joint_damping": 0.01,
+      "mujoco_visual_model": null,
+      "penalize_contacts_on": [
+        "Head_",
+        "calf"
+      ],
+      "robot_layout": {
+        "actuated_dof_names": [
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint"
+        ],
+        "body_groups": {
+          "feet": [
+            "FL_foot",
+            "FR_foot",
+            "RL_foot",
+            "RR_foot"
+          ]
+        },
+        "dof_names": [
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint"
+        ],
+        "version": "go2_v1"
+      },
+      "rotor_inertia": [
+        0.002268,
+        0.002268,
+        0.005484,
+        0.002268,
+        0.002268,
+        0.005484,
+        0.002268,
+        0.002268,
+        0.005484,
+        0.002268,
+        0.002268,
+        0.005484
+      ],
+      "terminate_after_contacts_on": [
+        "base"
+      ],
+      "vsim_visual_mesh_dir": "{GYM_ROOT_DIR}/thirdparty/vlearn/assets/go2/assets"
+    },
+    "commands": {
+      "ranges": {
+        "lin_vel_x": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "lin_vel_y": 0.0,
+        "yaw_vel": 0.0
+      },
+      "resampling_time": 3.0,
+      "var": 0.0
+    },
+    "control": {
+      "ctrl_dt": 0.02,
+      "ctrl_frequency": 50,
+      "damping": {
+        "hip": 0.5,
+        "thigh": 0.5,
+        "calf": 0.5
+      },
+      "decimation": 1,
+      "desired_sim_frequency": 50,
+      "gait_freq": [
+        2.0,
+        2.0
+      ],
+      "gait_joint_amplitudes": [
+        0.0,
+        -0.15,
+        0.3,
+        0.0,
+        -0.15,
+        0.3,
+        0.0,
+        -0.15,
+        0.3,
+        0.0,
+        -0.15,
+        0.3
+      ],
+      "gait_joint_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gait_phase_offsets": {
+        "FL_foot": 0.0,
+        "FR_foot": 0.5,
+        "RL_foot": 0.5,
+        "RR_foot": 0.0
+      },
+      "stiffness": {
+        "hip": 20.0,
+        "thigh": 20.0,
+        "calf": 20.0
+      }
+    },
+    "domain_randomization": {
+      "episode": {
+        "scale_ranges": {}
+      },
+      "startup": {
+        "contact_friction_range": [
+          1.25,
+          1.25
+        ],
+        "link_mass_scale_range": null
+      }
+    },
+    "env": {
+      "env_spacing": 3.0,
+      "episode_length_s": 5,
+      "num_actuators": 12,
+      "num_envs": 64
+    },
+    "init_state": {
+      "ang_vel": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "default_joint_angles": {
+        "hip_joint": 0.0,
+        "calf_joint": -1.36,
+        "FL_thigh_joint": 0.96,
+        "FR_thigh_joint": 0.96,
+        "RL_thigh_joint": 0.96,
+        "RR_thigh_joint": 0.96
+      },
+      "dof_pos_range": {
+        "hip": [
+          -0.01,
+          0.01
+        ],
+        "thigh": [
+          0.65,
+          0.67
+        ],
+        "calf": [
+          -1.37,
+          -1.35
+        ]
+      },
+      "dof_vel_range": {
+        "hip": [
+          0.0,
+          0.0
+        ],
+        "thigh": [
+          0.0,
+          0.0
+        ],
+        "calf": [
+          0.0,
+          0.0
+        ]
+      },
+      "lin_vel": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.4
+      ],
+      "reset_mode": "reset_to_basic",
+      "root_pos_range": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.45,
+          0.5
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "root_vel_range": [
+        [
+          -0.5,
+          3.0
+        ],
+        [
+          -0.1,
+          0.1
+        ],
+        [
+          -0.05,
+          0.05
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "mujoco": {
+      "ccd_iterations": 50,
+      "disableflags": 524288,
+      "njmax": 256,
+      "solref": [
+        0.005,
+        1.0
+      ]
+    },
+    "push_interval": 250.0,
+    "push_robots": {
+      "interval_s": 5,
+      "max_push_vel_xy": 0.5,
+      "push_box_dims": [
+        0.3,
+        0.1,
+        0.1
+      ],
+      "toggle": false
+    },
+    "reward_settings": {
+      "base_height_target": 0.4,
+      "max_contact_force": 600.0,
+      "soft_dof_pos_limit": 0.9,
+      "soft_dof_vel_limit": 0.9,
+      "soft_torque_limit": 0.9,
+      "tracking_sigma": 0.25
+    },
+    "scaling": {
+      "base_ang_vel": 0.3,
+      "base_height": 0.3,
+      "base_lin_vel": 0.4,
+      "commands": [
+        3,
+        1,
+        3
+      ],
+      "dof_pos": [
+        1.0472,
+        2.53075,
+        0.94247,
+        1.0472,
+        2.53075,
+        0.94247,
+        1.0472,
+        2.53075,
+        0.94247,
+        1.0472,
+        2.53075,
+        0.94247
+      ],
+      "dof_pos_obs": [
+        1.0472,
+        2.53075,
+        0.94247,
+        1.0472,
+        2.53075,
+        0.94247,
+        1.0472,
+        2.53075,
+        0.94247,
+        1.0472,
+        2.53075,
+        0.94247
+      ],
+      "dof_pos_target": [
+        0.2,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.3,
+        0.2,
+        0.3,
+        0.3
+      ],
+      "dof_vel": [
+        2.0,
+        2.0,
+        4.0,
+        2.0,
+        2.0,
+        4.0,
+        2.0,
+        2.0,
+        4.0,
+        2.0,
+        2.0,
+        4.0
+      ],
+      "tau_ff": [
+        23.7,
+        23.7,
+        45.43,
+        23.7,
+        23.7,
+        45.43,
+        23.7,
+        23.7,
+        45.43,
+        23.7,
+        23.7,
+        45.43
+      ]
+    },
+    "seed": 42,
+    "sim_dt": 0.02,
+    "terrain": {
+      "dynamic_friction": 1.0,
+      "mesh_type": "plane",
+      "restitution": 0.0,
+      "static_friction": 1.0
+    },
+    "viewer": {
+      "lookat": [
+        11.0,
+        5,
+        3.0
+      ],
+      "pos": [
+        10,
+        0,
+        6
+      ],
+      "ref_env": 0,
+      "show_ui": false
+    }
+  },
+  "train_config": {
+    "actor": {
+      "actions": [
+        "dof_pos_target"
+      ],
+      "activation": "elu",
+      "add_noise": true,
+      "disable_actions": false,
+      "frequency": 50,
+      "hidden_dims": [
+        256,
+        256,
+        128
+      ],
+      "noise": {
+        "base_ang_vel": 0.04,
+        "projected_gravity": 0.4,
+        "dof_pos_obs": 0.04,
+        "dof_vel": 0.02
+      },
+      "normalize_obs": false,
+      "obs": [
+        "base_ang_vel",
+        "projected_gravity",
+        "commands",
+        "dof_pos_obs",
+        "dof_vel",
+        "dof_pos_target",
+        "phase_obs",
+        "phase_frequency"
+      ],
+      "smooth_exploration": false
+    },
+    "algorithm": {
+      "batch_size": 8192,
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.001,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "lr_range": [
+        2e-05,
+        0.01
+      ],
+      "lr_ratio": 1.5,
+      "max_grad_norm": 1.0,
+      "max_gradient_steps": 24,
+      "rollout_size": 16384,
+      "schedule": "adaptive",
+      "use_clipped_value_loss": true
+    },
+    "critic": {
+      "activation": "elu",
+      "hidden_dims": [
+        128,
+        64
+      ],
+      "normalize_obs": false,
+      "obs": [
+        "base_height",
+        "base_lin_vel",
+        "base_ang_vel",
+        "projected_gravity",
+        "commands",
+        "dof_pos_obs",
+        "dof_vel",
+        "dof_pos_target",
+        "phase_obs",
+        "phase_frequency"
+      ],
+      "reward": {
+        "termination_weight": {
+          "termination": 0.01
+        },
+        "weights": {
+          "action_rate": 0.1,
+          "action_rate2": 0.05,
+          "ang_vel_xy": 0.01,
+          "collision": 0.5,
+          "dof_near_home": 0.0,
+          "dof_pos_limits": 0.0,
+          "dof_vel": 0.0,
+          "feet_contact_forces": 0.0,
+          "lin_vel_z": 0.0,
+          "min_base_height": 0.5,
+          "orientation": 1.0,
+          "paired_contact": 3.0,
+          "reference_traj": 3.0,
+          "stand_still": 0.0,
+          "swing_contact": 0.0,
+          "torques": 5e-06,
+          "tracking_ang_vel": 4.0,
+          "tracking_lin_vel": 4.0,
+          "trot_support": 0.0
+        }
+      }
+    },
+    "log_dir": "/home/kelvin/BigRedGym/logs/go2_final_staged_noise_scale_4p00_seed_42/staged_research_v2",
+    "logging": {
+      "enable_local_saving": true
+    },
+    "runner": {
+      "algorithm_class_name": "PPO2",
+      "checkpoint": -1,
+      "device": "cpu",
+      "experiment_name": "go2_final_staged_noise_scale_4p00_seed_42",
+      "load_run": -1,
+      "max_iterations": 400,
+      "policy_class_name": "ActorCritic",
+      "resume": false,
+      "resume_path": null,
+      "run_name": "staged_research_v2",
+      "save_interval": 25
+    },
+    "runner_class_name": "OnPolicyRunner",
+    "seed": 42
+  },
+  "started_at": "2026-11-26T08:13:35.855528+00:00",
+  "status": "completed",
+  "controller_profile": {
+    "version": 1,
+    "options": {
+      "reference_mode": "additive",
+      "physics_hz": 50,
+      "coordination_reward": "paired-contact",
+      "base_height_target": null,
+      "command_curriculum": "stand-walk",
+      "clip_joint_targets": true
+    },
+    "ramp_s": 0.25,
+    "motion_threshold": 0.05,
+    "env_config": {
+      "asset": {
+        "disable_gravity": false,
+        "disable_motors": false,
+        "end_effector_names": [
+          "foot"
+        ],
+        "file": "{GYM_ROOT_DIR}/resources/robots/go2/urdf/go2.urdf",
+        "fix_base_link": false,
+        "foot_name": "foot",
+        "joint_damping": 0.01,
+        "mujoco_visual_model": null,
+        "penalize_contacts_on": [
+          "Head_",
+          "calf"
+        ],
+        "robot_layout": {
+          "actuated_dof_names": [
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint"
+          ],
+          "body_groups": {
+            "feet": [
+              "FL_foot",
+              "FR_foot",
+              "RL_foot",
+              "RR_foot"
+            ]
+          },
+          "dof_names": [
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint"
+          ],
+          "version": "go2_v1"
+        },
+        "rotor_inertia": [
+          0.002268,
+          0.002268,
+          0.005484,
+          0.002268,
+          0.002268,
+          0.005484,
+          0.002268,
+          0.002268,
+          0.005484,
+          0.002268,
+          0.002268,
+          0.005484
+        ],
+        "terminate_after_contacts_on": [
+          "base"
+        ],
+        "vsim_visual_mesh_dir": "{GYM_ROOT_DIR}/thirdparty/vlearn/assets/go2/assets"
+      },
+      "commands": {
+        "ranges": {
+          "lin_vel_x": [
+            0.0,
+            0.5,
+            1.0
+          ],
+          "lin_vel_y": 0.0,
+          "yaw_vel": 0.0
+        },
+        "resampling_time": 3.0,
+        "var": 0.0
+      },
+      "control": {
+        "ctrl_dt": 0.02,
+        "ctrl_frequency": 50,
+        "damping": {
+          "hip": 0.5,
+          "thigh": 0.5,
+          "calf": 0.5
+        },
+        "decimation": 1,
+        "desired_sim_frequency": 50,
+        "gait_freq": [
+          2.0,
+          2.0
+        ],
+        "gait_joint_amplitudes": [
+          0.0,
+          -0.15,
+          0.3,
+          0.0,
+          -0.15,
+          0.3,
+          0.0,
+          -0.15,
+          0.3,
+          0.0,
+          -0.15,
+          0.3
+        ],
+        "gait_joint_offsets": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gait_phase_offsets": {
+          "FL_foot": 0.0,
+          "FR_foot": 0.5,
+          "RL_foot": 0.5,
+          "RR_foot": 0.0
+        },
+        "stiffness": {
+          "hip": 20.0,
+          "thigh": 20.0,
+          "calf": 20.0
+        }
+      },
+      "domain_randomization": {
+        "episode": {
+          "scale_ranges": {}
+        },
+        "startup": {
+          "contact_friction_range": [
+            1.25,
+            1.25
+          ],
+          "link_mass_scale_range": null
+        }
+      },
+      "env": {
+        "env_spacing": 3.0,
+        "episode_length_s": 5,
+        "num_actuators": 12,
+        "num_envs": 64
+      },
+      "init_state": {
+        "ang_vel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "default_joint_angles": {
+          "hip_joint": 0.0,
+          "calf_joint": -1.36,
+          "FL_thigh_joint": 0.96,
+          "FR_thigh_joint": 0.96,
+          "RL_thigh_joint": 0.96,
+          "RR_thigh_joint": 0.96
+        },
+        "dof_pos_range": {
+          "hip": [
+            -0.01,
+            0.01
+          ],
+          "thigh": [
+            0.65,
+            0.67
+          ],
+          "calf": [
+            -1.37,
+            -1.35
+          ]
+        },
+        "dof_vel_range": {
+          "hip": [
+            0.0,
+            0.0
+          ],
+          "thigh": [
+            0.0,
+            0.0
+          ],
+          "calf": [
+            0.0,
+            0.0
+          ]
+        },
+        "lin_vel": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pos": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "reset_mode": "reset_to_basic",
+        "root_pos_range": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.45,
+            0.5
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "root_vel_range": [
+          [
+            -0.5,
+            3.0
+          ],
+          [
+            -0.1,
+            0.1
+          ],
+          [
+            -0.05,
+            0.05
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "rot": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "mujoco": {
+        "ccd_iterations": 50,
+        "disableflags": 524288,
+        "njmax": 256,
+        "solref": [
+          0.005,
+          1.0
+        ]
+      },
+      "push_interval": 250.0,
+      "push_robots": {
+        "interval_s": 5,
+        "max_push_vel_xy": 0.5,
+        "push_box_dims": [
+          0.3,
+          0.1,
+          0.1
+        ],
+        "toggle": false
+      },
+      "reward_settings": {
+        "base_height_target": 0.4,
+        "max_contact_force": 600.0,
+        "soft_dof_pos_limit": 0.9,
+        "soft_dof_vel_limit": 0.9,
+        "soft_torque_limit": 0.9,
+        "tracking_sigma": 0.25
+      },
+      "scaling": {
+        "base_ang_vel": 0.3,
+        "base_height": 0.3,
+        "base_lin_vel": 0.4,
+        "commands": [
+          3,
+          1,
+          3
+        ],
+        "dof_pos": [
+          1.0472,
+          2.53075,
+          0.94247,
+          1.0472,
+          2.53075,
+          0.94247,
+          1.0472,
+          2.53075,
+          0.94247,
+          1.0472,
+          2.53075,
+          0.94247
+        ],
+        "dof_pos_obs": [
+          1.0472,
+          2.53075,
+          0.94247,
+          1.0472,
+          2.53075,
+          0.94247,
+          1.0472,
+          2.53075,
+          0.94247,
+          1.0472,
+          2.53075,
+          0.94247
+        ],
+        "dof_pos_target": [
+          0.2,
+          0.3,
+          0.3,
+          0.2,
+          0.3,
+          0.3,
+          0.2,
+          0.3,
+          0.3,
+          0.2,
+          0.3,
+          0.3
+        ],
+        "dof_vel": [
+          2.0,
+          2.0,
+          4.0,
+          2.0,
+          2.0,
+          4.0,
+          2.0,
+          2.0,
+          4.0,
+          2.0,
+          2.0,
+          4.0
+        ],
+        "tau_ff": [
+          23.7,
+          23.7,
+          45.43,
+          23.7,
+          23.7,
+          45.43,
+          23.7,
+          23.7,
+          45.43,
+          23.7,
+          23.7,
+          45.43
+        ]
+      },
+      "seed": 42,
+      "sim_dt": 0.02,
+      "terrain": {
+        "dynamic_friction": 1.0,
+        "mesh_type": "plane",
+        "restitution": 0.0,
+        "static_friction": 1.0
+      },
+      "viewer": {
+        "lookat": [
+          11.0,
+          5,
+          3.0
+        ],
+        "pos": [
+          10,
+          0,
+          6
+        ],
+        "ref_env": 0,
+        "show_ui": false
+      }
+    },
+    "train_config": {
+      "actor": {
+        "actions": [
+          "dof_pos_target"
+        ],
+        "activation": "elu",
+        "add_noise": true,
+        "disable_actions": false,
+        "frequency": 50,
+        "hidden_dims": [
+          256,
+          256,
+          128
+        ],
+        "noise": {
+          "base_ang_vel": 0.04,
+          "projected_gravity": 0.4,
+          "dof_pos_obs": 0.04,
+          "dof_vel": 0.02
+        },
+        "normalize_obs": false,
+        "obs": [
+          "base_ang_vel",
+          "projected_gravity",
+          "commands",
+          "dof_pos_obs",
+          "dof_vel",
+          "dof_pos_target",
+          "phase_obs",
+          "phase_frequency"
+        ],
+        "smooth_exploration": false
+      },
+      "algorithm": {
+        "batch_size": 8192,
+        "clip_param": 0.2,
+        "desired_kl": 0.01,
+        "entropy_coef": 0.001,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "learning_rate": 0.001,
+        "lr_range": [
+          2e-05,
+          0.01
+        ],
+        "lr_ratio": 1.5,
+        "max_grad_norm": 1.0,
+        "max_gradient_steps": 24,
+        "rollout_size": 16384,
+        "schedule": "adaptive",
+        "use_clipped_value_loss": true
+      },
+      "critic": {
+        "activation": "elu",
+        "hidden_dims": [
+          128,
+          64
+        ],
+        "normalize_obs": false,
+        "obs": [
+          "base_height",
+          "base_lin_vel",
+          "base_ang_vel",
+          "projected_gravity",
+          "commands",
+          "dof_pos_obs",
+          "dof_vel",
+          "dof_pos_target",
+          "phase_obs",
+          "phase_frequency"
+        ],
+        "reward": {
+          "termination_weight": {
+            "termination": 0.01
+          },
+          "weights": {
+            "action_rate": 0.1,
+            "action_rate2": 0.05,
+            "ang_vel_xy": 0.01,
+            "collision": 0.5,
+            "dof_near_home": 0.0,
+            "dof_pos_limits": 0.0,
+            "dof_vel": 0.0,
+            "feet_contact_forces": 0.0,
+            "lin_vel_z": 0.0,
+            "min_base_height": 0.5,
+            "orientation": 1.0,
+            "paired_contact": 3.0,
+            "reference_traj": 3.0,
+            "stand_still": 0.0,
+            "swing_contact": 0.0,
+            "torques": 5e-06,
+            "tracking_ang_vel": 4.0,
+            "tracking_lin_vel": 4.0,
+            "trot_support": 0.0
+          }
+        }
+      },
+      "log_dir": "/home/kelvin/BigRedGym/logs/go2_final_staged_noise_scale_4p00_seed_42/staged_research_v2",
+      "logging": {
+        "enable_local_saving": true
+      },
+      "runner": {
+        "algorithm_class_name": "PPO2",
+        "checkpoint": -1,
+        "device": "cpu",
+        "experiment_name": "go2_final_staged_noise_scale_4p00_seed_42",
+        "load_run": -1,
+        "max_iterations": 400,
+        "policy_class_name": "ActorCritic",
+        "resume": false,
+        "resume_path": null,
+        "run_name": "staged_research_v2",
+        "save_interval": 25
+      },
+      "runner_class_name": "OnPolicyRunner",
+      "seed": 42
+    },
+    "actuated_joint_names": [
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint"
+    ],
+    "joint_limits_rad": [
+      [
+        -1.0471999645233154,
+        1.0471999645233154
+      ],
+      [
+        -1.5707999467849731,
+        3.4907000064849854
+      ],
+      [
+        -2.7227001190185547,
+        -0.8377599716186523
+      ],
+      [
+        -1.0471999645233154,
+        1.0471999645233154
+      ],
+      [
+        -1.5707999467849731,
+        3.4907000064849854
+      ],
+      [
+        -2.7227001190185547,
+        -0.8377599716186523
+      ],
+      [
+        -1.0471999645233154,
+        1.0471999645233154
+      ],
+      [
+        -0.5235999822616577,
+        4.537899971008301
+      ],
+      [
+        -2.7227001190185547,
+        -0.8377599716186523
+      ],
+      [
+        -1.0471999645233154,
+        1.0471999645233154
+      ],
+      [
+        -0.5235999822616577,
+        4.537899971008301
+      ],
+      [
+        -2.7227001190185547,
+        -0.8377599716186523
+      ]
+    ],
+    "asset_sha256": "bdc3025ed710f451fa97c944a5255df863c726920f7e9a82abfb194a29df979f",
+    "command_probabilities": [
+      {
+        "command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probability": 0.2
+      },
+      {
+        "command": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "probability": 0.4
+      },
+      {
+        "command": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "probability": 0.4
+      }
+    ]
+  },
+  "controller_telemetry": {
+    "command_metrics": "command_metrics.csv",
+    "force_source": "MuJoCo world-ground contacts, last physics substep"
+  },
+  "final_research": {
+    "study": "go2trot-final-friction-noise-staged-v2",
+    "method": "noise",
+    "run_name": "staged_research_v2",
+    "template_checkpoint": "/home/kelvin/BigRedGym/logs/go2_fresh_stability_control_seed_42/20261125_005855/model_200.pt",
+    "template_checkpoint_sha256": "0a51a2ed97a1ece47e7cf6b31927146d73650d76fd808d3a3afd14e0a3c0cda0",
+    "initial_iteration": 0,
+    "fresh_optimizers": true,
+    "initial_actor_sha256": "9f38e0b28271ba70f97fa58c953896c636bcb239386a5c814208d29e3d10c0e9",
+    "initial_critic_sha256": "7dac89ba0bdf703ac102a7a79fc798d34aef1c4bdd76d6cda154d47cd85dbc76",
+    "reward_schedule": [
+      {
+        "coordination_reward": "legacy",
+        "first_iteration": 1,
+        "last_iteration": 200,
+        "weights": {
+          "trot_support": 3.0,
+          "swing_contact": 3.0,
+          "paired_contact": 0.0
+        }
+      },
+      {
+        "coordination_reward": "paired-contact",
+        "first_iteration": 201,
+        "last_iteration": 400,
+        "weights": {
+          "trot_support": 0.0,
+          "swing_contact": 0.0,
+          "paired_contact": 3.0
+        }
+      }
+    ],
+    "friction_by_world": [
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25,
+      1.25
+    ],
+    "stages": {
+      "legacy": {
+        "status": "completed",
+        "controller_profile": {
+          "version": 1,
+          "options": {
+            "reference_mode": "additive",
+            "physics_hz": 50,
+            "coordination_reward": "legacy",
+            "base_height_target": null,
+            "command_curriculum": "stand-walk",
+            "clip_joint_targets": true
+          },
+          "ramp_s": 0.25,
+          "motion_threshold": 0.05,
+          "env_config": {
+            "asset": {
+              "disable_gravity": false,
+              "disable_motors": false,
+              "end_effector_names": [
+                "foot"
+              ],
+              "file": "{GYM_ROOT_DIR}/resources/robots/go2/urdf/go2.urdf",
+              "fix_base_link": false,
+              "foot_name": "foot",
+              "joint_damping": 0.01,
+              "mujoco_visual_model": null,
+              "penalize_contacts_on": [
+                "Head_",
+                "calf"
+              ],
+              "robot_layout": {
+                "actuated_dof_names": [
+                  "FL_hip_joint",
+                  "FL_thigh_joint",
+                  "FL_calf_joint",
+                  "FR_hip_joint",
+                  "FR_thigh_joint",
+                  "FR_calf_joint",
+                  "RL_hip_joint",
+                  "RL_thigh_joint",
+                  "RL_calf_joint",
+                  "RR_hip_joint",
+                  "RR_thigh_joint",
+                  "RR_calf_joint"
+                ],
+                "body_groups": {
+                  "feet": [
+                    "FL_foot",
+                    "FR_foot",
+                    "RL_foot",
+                    "RR_foot"
+                  ]
+                },
+                "dof_names": [
+                  "FL_hip_joint",
+                  "FL_thigh_joint",
+                  "FL_calf_joint",
+                  "FR_hip_joint",
+                  "FR_thigh_joint",
+                  "FR_calf_joint",
+                  "RL_hip_joint",
+                  "RL_thigh_joint",
+                  "RL_calf_joint",
+                  "RR_hip_joint",
+                  "RR_thigh_joint",
+                  "RR_calf_joint"
+                ],
+                "version": "go2_v1"
+              },
+              "rotor_inertia": [
+                0.002268,
+                0.002268,
+                0.005484,
+                0.002268,
+                0.002268,
+                0.005484,
+                0.002268,
+                0.002268,
+                0.005484,
+                0.002268,
+                0.002268,
+                0.005484
+              ],
+              "terminate_after_contacts_on": [
+                "base"
+              ],
+              "vsim_visual_mesh_dir": "{GYM_ROOT_DIR}/thirdparty/vlearn/assets/go2/assets"
+            },
+            "commands": {
+              "ranges": {
+                "lin_vel_x": [
+                  0.0,
+                  0.5,
+                  1.0
+                ],
+                "lin_vel_y": 0.0,
+                "yaw_vel": 0.0
+              },
+              "resampling_time": 3.0,
+              "var": 0.0
+            },
+            "control": {
+              "ctrl_dt": 0.02,
+              "ctrl_frequency": 50,
+              "damping": {
+                "hip": 0.5,
+                "thigh": 0.5,
+                "calf": 0.5
+              },
+              "decimation": 1,
+              "desired_sim_frequency": 50,
+              "gait_freq": [
+                2.0,
+                2.0
+              ],
+              "gait_joint_amplitudes": [
+                0.0,
+                -0.15,
+                0.3,
+                0.0,
+                -0.15,
+                0.3,
+                0.0,
+                -0.15,
+                0.3,
+                0.0,
+                -0.15,
+                0.3
+              ],
+              "gait_joint_offsets": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "gait_phase_offsets": {
+                "FL_foot": 0.0,
+                "FR_foot": 0.5,
+                "RL_foot": 0.5,
+                "RR_foot": 0.0
+              },
+              "stiffness": {
+                "hip": 20.0,
+                "thigh": 20.0,
+                "calf": 20.0
+              }
+            },
+            "domain_randomization": {
+              "episode": {
+                "scale_ranges": {}
+              },
+              "startup": {
+                "contact_friction_range": [
+                  1.25,
+                  1.25
+                ],
+                "link_mass_scale_range": null
+              }
+            },
+            "env": {
+              "env_spacing": 3.0,
+              "episode_length_s": 5,
+              "num_actuators": 12,
+              "num_envs": 64
+            },
+            "init_state": {
+              "ang_vel": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "default_joint_angles": {
+                "hip_joint": 0.0,
+                "calf_joint": -1.36,
+                "FL_thigh_joint": 0.96,
+                "FR_thigh_joint": 0.96,
+                "RL_thigh_joint": 0.96,
+                "RR_thigh_joint": 0.96
+              },
+              "dof_pos_range": {
+                "hip": [
+                  -0.01,
+                  0.01
+                ],
+                "thigh": [
+                  0.65,
+                  0.67
+                ],
+                "calf": [
+                  -1.37,
+                  -1.35
+                ]
+              },
+              "dof_vel_range": {
+                "hip": [
+                  0.0,
+                  0.0
+                ],
+                "thigh": [
+                  0.0,
+                  0.0
+                ],
+                "calf": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "lin_vel": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pos": [
+                0.0,
+                0.0,
+                0.4
+              ],
+              "reset_mode": "reset_to_basic",
+              "root_pos_range": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.45,
+                  0.5
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "root_vel_range": [
+                [
+                  -0.5,
+                  3.0
+                ],
+                [
+                  -0.1,
+                  0.1
+                ],
+                [
+                  -0.05,
+                  0.05
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mujoco": {
+              "ccd_iterations": 50,
+              "disableflags": 524288,
+              "njmax": 256,
+              "solref": [
+                0.005,
+                1.0
+              ]
+            },
+            "push_interval": 250.0,
+            "push_robots": {
+              "interval_s": 5,
+              "max_push_vel_xy": 0.5,
+              "push_box_dims": [
+                0.3,
+                0.1,
+                0.1
+              ],
+              "toggle": false
+            },
+            "reward_settings": {
+              "base_height_target": 0.4,
+              "max_contact_force": 600.0,
+              "soft_dof_pos_limit": 0.9,
+              "soft_dof_vel_limit": 0.9,
+              "soft_torque_limit": 0.9,
+              "tracking_sigma": 0.25
+            },
+            "scaling": {
+              "base_ang_vel": 0.3,
+              "base_height": 0.3,
+              "base_lin_vel": 0.4,
+              "commands": [
+                3,
+                1,
+                3
+              ],
+              "dof_pos": [
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247
+              ],
+              "dof_pos_obs": [
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247
+              ],
+              "dof_pos_target": [
+                0.2,
+                0.3,
+                0.3,
+                0.2,
+                0.3,
+                0.3,
+                0.2,
+                0.3,
+                0.3,
+                0.2,
+                0.3,
+                0.3
+              ],
+              "dof_vel": [
+                2.0,
+                2.0,
+                4.0,
+                2.0,
+                2.0,
+                4.0,
+                2.0,
+                2.0,
+                4.0,
+                2.0,
+                2.0,
+                4.0
+              ],
+              "tau_ff": [
+                23.7,
+                23.7,
+                45.43,
+                23.7,
+                23.7,
+                45.43,
+                23.7,
+                23.7,
+                45.43,
+                23.7,
+                23.7,
+                45.43
+              ]
+            },
+            "seed": 42,
+            "sim_dt": 0.02,
+            "terrain": {
+              "dynamic_friction": 1.0,
+              "mesh_type": "plane",
+              "restitution": 0.0,
+              "static_friction": 1.0
+            },
+            "viewer": {
+              "lookat": [
+                11.0,
+                5,
+                3.0
+              ],
+              "pos": [
+                10,
+                0,
+                6
+              ],
+              "ref_env": 0,
+              "show_ui": false
+            }
+          },
+          "train_config": {
+            "actor": {
+              "actions": [
+                "dof_pos_target"
+              ],
+              "activation": "elu",
+              "add_noise": true,
+              "disable_actions": false,
+              "frequency": 50,
+              "hidden_dims": [
+                256,
+                256,
+                128
+              ],
+              "noise": {
+                "base_ang_vel": 0.04,
+                "projected_gravity": 0.4,
+                "dof_pos_obs": 0.04,
+                "dof_vel": 0.02
+              },
+              "normalize_obs": false,
+              "obs": [
+                "base_ang_vel",
+                "projected_gravity",
+                "commands",
+                "dof_pos_obs",
+                "dof_vel",
+                "dof_pos_target",
+                "phase_obs",
+                "phase_frequency"
+              ],
+              "smooth_exploration": false
+            },
+            "algorithm": {
+              "batch_size": 8192,
+              "clip_param": 0.2,
+              "desired_kl": 0.01,
+              "entropy_coef": 0.001,
+              "gamma": 0.99,
+              "lam": 0.95,
+              "learning_rate": 0.001,
+              "lr_range": [
+                2e-05,
+                0.01
+              ],
+              "lr_ratio": 1.5,
+              "max_grad_norm": 1.0,
+              "max_gradient_steps": 24,
+              "rollout_size": 16384,
+              "schedule": "adaptive",
+              "use_clipped_value_loss": true
+            },
+            "critic": {
+              "activation": "elu",
+              "hidden_dims": [
+                128,
+                64
+              ],
+              "normalize_obs": false,
+              "obs": [
+                "base_height",
+                "base_lin_vel",
+                "base_ang_vel",
+                "projected_gravity",
+                "commands",
+                "dof_pos_obs",
+                "dof_vel",
+                "dof_pos_target",
+                "phase_obs",
+                "phase_frequency"
+              ],
+              "reward": {
+                "termination_weight": {
+                  "termination": 0.01
+                },
+                "weights": {
+                  "action_rate": 0.1,
+                  "action_rate2": 0.05,
+                  "ang_vel_xy": 0.01,
+                  "collision": 0.5,
+                  "dof_near_home": 0.0,
+                  "dof_pos_limits": 0.0,
+                  "dof_vel": 0.0,
+                  "feet_contact_forces": 0.0,
+                  "lin_vel_z": 0.0,
+                  "min_base_height": 0.5,
+                  "orientation": 1.0,
+                  "paired_contact": 0.0,
+                  "reference_traj": 3.0,
+                  "stand_still": 0.0,
+                  "swing_contact": 3.0,
+                  "torques": 5e-06,
+                  "tracking_ang_vel": 4.0,
+                  "tracking_lin_vel": 4.0,
+                  "trot_support": 3.0
+                }
+              }
+            },
+            "log_dir": "/home/kelvin/BigRedGym/logs/go2_final_staged_noise_scale_4p00_seed_42/staged_research_v2",
+            "logging": {
+              "enable_local_saving": true
+            },
+            "runner": {
+              "algorithm_class_name": "PPO2",
+              "checkpoint": -1,
+              "device": "cpu",
+              "experiment_name": "go2_final_staged_noise_scale_4p00_seed_42",
+              "load_run": -1,
+              "max_iterations": 400,
+              "policy_class_name": "ActorCritic",
+              "resume": false,
+              "resume_path": null,
+              "run_name": "staged_research_v2",
+              "save_interval": 25
+            },
+            "runner_class_name": "OnPolicyRunner",
+            "seed": 42
+          },
+          "actuated_joint_names": [
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint"
+          ],
+          "joint_limits_rad": [
+            [
+              -1.0471999645233154,
+              1.0471999645233154
+            ],
+            [
+              -1.5707999467849731,
+              3.4907000064849854
+            ],
+            [
+              -2.7227001190185547,
+              -0.8377599716186523
+            ],
+            [
+              -1.0471999645233154,
+              1.0471999645233154
+            ],
+            [
+              -1.5707999467849731,
+              3.4907000064849854
+            ],
+            [
+              -2.7227001190185547,
+              -0.8377599716186523
+            ],
+            [
+              -1.0471999645233154,
+              1.0471999645233154
+            ],
+            [
+              -0.5235999822616577,
+              4.537899971008301
+            ],
+            [
+              -2.7227001190185547,
+              -0.8377599716186523
+            ],
+            [
+              -1.0471999645233154,
+              1.0471999645233154
+            ],
+            [
+              -0.5235999822616577,
+              4.537899971008301
+            ],
+            [
+              -2.7227001190185547,
+              -0.8377599716186523
+            ]
+          ],
+          "asset_sha256": "bdc3025ed710f451fa97c944a5255df863c726920f7e9a82abfb194a29df979f",
+          "command_probabilities": [
+            {
+              "command": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "probability": 0.2
+            },
+            {
+              "command": [
+                0.5,
+                0.0,
+                0.0
+              ],
+              "probability": 0.4
+            },
+            {
+              "command": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "probability": 0.4
+            }
+          ]
+        }
+      },
+      "paired-contact": {
+        "status": "completed",
+        "controller_profile": {
+          "version": 1,
+          "options": {
+            "reference_mode": "additive",
+            "physics_hz": 50,
+            "coordination_reward": "paired-contact",
+            "base_height_target": null,
+            "command_curriculum": "stand-walk",
+            "clip_joint_targets": true
+          },
+          "ramp_s": 0.25,
+          "motion_threshold": 0.05,
+          "env_config": {
+            "asset": {
+              "disable_gravity": false,
+              "disable_motors": false,
+              "end_effector_names": [
+                "foot"
+              ],
+              "file": "{GYM_ROOT_DIR}/resources/robots/go2/urdf/go2.urdf",
+              "fix_base_link": false,
+              "foot_name": "foot",
+              "joint_damping": 0.01,
+              "mujoco_visual_model": null,
+              "penalize_contacts_on": [
+                "Head_",
+                "calf"
+              ],
+              "robot_layout": {
+                "actuated_dof_names": [
+                  "FL_hip_joint",
+                  "FL_thigh_joint",
+                  "FL_calf_joint",
+                  "FR_hip_joint",
+                  "FR_thigh_joint",
+                  "FR_calf_joint",
+                  "RL_hip_joint",
+                  "RL_thigh_joint",
+                  "RL_calf_joint",
+                  "RR_hip_joint",
+                  "RR_thigh_joint",
+                  "RR_calf_joint"
+                ],
+                "body_groups": {
+                  "feet": [
+                    "FL_foot",
+                    "FR_foot",
+                    "RL_foot",
+                    "RR_foot"
+                  ]
+                },
+                "dof_names": [
+                  "FL_hip_joint",
+                  "FL_thigh_joint",
+                  "FL_calf_joint",
+                  "FR_hip_joint",
+                  "FR_thigh_joint",
+                  "FR_calf_joint",
+                  "RL_hip_joint",
+                  "RL_thigh_joint",
+                  "RL_calf_joint",
+                  "RR_hip_joint",
+                  "RR_thigh_joint",
+                  "RR_calf_joint"
+                ],
+                "version": "go2_v1"
+              },
+              "rotor_inertia": [
+                0.002268,
+                0.002268,
+                0.005484,
+                0.002268,
+                0.002268,
+                0.005484,
+                0.002268,
+                0.002268,
+                0.005484,
+                0.002268,
+                0.002268,
+                0.005484
+              ],
+              "terminate_after_contacts_on": [
+                "base"
+              ],
+              "vsim_visual_mesh_dir": "{GYM_ROOT_DIR}/thirdparty/vlearn/assets/go2/assets"
+            },
+            "commands": {
+              "ranges": {
+                "lin_vel_x": [
+                  0.0,
+                  0.5,
+                  1.0
+                ],
+                "lin_vel_y": 0.0,
+                "yaw_vel": 0.0
+              },
+              "resampling_time": 3.0,
+              "var": 0.0
+            },
+            "control": {
+              "ctrl_dt": 0.02,
+              "ctrl_frequency": 50,
+              "damping": {
+                "hip": 0.5,
+                "thigh": 0.5,
+                "calf": 0.5
+              },
+              "decimation": 1,
+              "desired_sim_frequency": 50,
+              "gait_freq": [
+                2.0,
+                2.0
+              ],
+              "gait_joint_amplitudes": [
+                0.0,
+                -0.15,
+                0.3,
+                0.0,
+                -0.15,
+                0.3,
+                0.0,
+                -0.15,
+                0.3,
+                0.0,
+                -0.15,
+                0.3
+              ],
+              "gait_joint_offsets": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "gait_phase_offsets": {
+                "FL_foot": 0.0,
+                "FR_foot": 0.5,
+                "RL_foot": 0.5,
+                "RR_foot": 0.0
+              },
+              "stiffness": {
+                "hip": 20.0,
+                "thigh": 20.0,
+                "calf": 20.0
+              }
+            },
+            "domain_randomization": {
+              "episode": {
+                "scale_ranges": {}
+              },
+              "startup": {
+                "contact_friction_range": [
+                  1.25,
+                  1.25
+                ],
+                "link_mass_scale_range": null
+              }
+            },
+            "env": {
+              "env_spacing": 3.0,
+              "episode_length_s": 5,
+              "num_actuators": 12,
+              "num_envs": 64
+            },
+            "init_state": {
+              "ang_vel": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "default_joint_angles": {
+                "hip_joint": 0.0,
+                "calf_joint": -1.36,
+                "FL_thigh_joint": 0.96,
+                "FR_thigh_joint": 0.96,
+                "RL_thigh_joint": 0.96,
+                "RR_thigh_joint": 0.96
+              },
+              "dof_pos_range": {
+                "hip": [
+                  -0.01,
+                  0.01
+                ],
+                "thigh": [
+                  0.65,
+                  0.67
+                ],
+                "calf": [
+                  -1.37,
+                  -1.35
+                ]
+              },
+              "dof_vel_range": {
+                "hip": [
+                  0.0,
+                  0.0
+                ],
+                "thigh": [
+                  0.0,
+                  0.0
+                ],
+                "calf": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "lin_vel": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "pos": [
+                0.0,
+                0.0,
+                0.4
+              ],
+              "reset_mode": "reset_to_basic",
+              "root_pos_range": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.45,
+                  0.5
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "root_vel_range": [
+                [
+                  -0.5,
+                  3.0
+                ],
+                [
+                  -0.1,
+                  0.1
+                ],
+                [
+                  -0.05,
+                  0.05
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0
+                ]
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mujoco": {
+              "ccd_iterations": 50,
+              "disableflags": 524288,
+              "njmax": 256,
+              "solref": [
+                0.005,
+                1.0
+              ]
+            },
+            "push_interval": 250.0,
+            "push_robots": {
+              "interval_s": 5,
+              "max_push_vel_xy": 0.5,
+              "push_box_dims": [
+                0.3,
+                0.1,
+                0.1
+              ],
+              "toggle": false
+            },
+            "reward_settings": {
+              "base_height_target": 0.4,
+              "max_contact_force": 600.0,
+              "soft_dof_pos_limit": 0.9,
+              "soft_dof_vel_limit": 0.9,
+              "soft_torque_limit": 0.9,
+              "tracking_sigma": 0.25
+            },
+            "scaling": {
+              "base_ang_vel": 0.3,
+              "base_height": 0.3,
+              "base_lin_vel": 0.4,
+              "commands": [
+                3,
+                1,
+                3
+              ],
+              "dof_pos": [
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247
+              ],
+              "dof_pos_obs": [
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247,
+                1.0472,
+                2.53075,
+                0.94247
+              ],
+              "dof_pos_target": [
+                0.2,
+                0.3,
+                0.3,
+                0.2,
+                0.3,
+                0.3,
+                0.2,
+                0.3,
+                0.3,
+                0.2,
+                0.3,
+                0.3
+              ],
+              "dof_vel": [
+                2.0,
+                2.0,
+                4.0,
+                2.0,
+                2.0,
+                4.0,
+                2.0,
+                2.0,
+                4.0,
+                2.0,
+                2.0,
+                4.0
+              ],
+              "tau_ff": [
+                23.7,
+                23.7,
+                45.43,
+                23.7,
+                23.7,
+                45.43,
+                23.7,
+                23.7,
+                45.43,
+                23.7,
+                23.7,
+                45.43
+              ]
+            },
+            "seed": 42,
+            "sim_dt": 0.02,
+            "terrain": {
+              "dynamic_friction": 1.0,
+              "mesh_type": "plane",
+              "restitution": 0.0,
+              "static_friction": 1.0
+            },
+            "viewer": {
+              "lookat": [
+                11.0,
+                5,
+                3.0
+              ],
+              "pos": [
+                10,
+                0,
+                6
+              ],
+              "ref_env": 0,
+              "show_ui": false
+            }
+          },
+          "train_config": {
+            "actor": {
+              "actions": [
+                "dof_pos_target"
+              ],
+              "activation": "elu",
+              "add_noise": true,
+              "disable_actions": false,
+              "frequency": 50,
+              "hidden_dims": [
+                256,
+                256,
+                128
+              ],
+              "noise": {
+                "base_ang_vel": 0.04,
+                "projected_gravity": 0.4,
+                "dof_pos_obs": 0.04,
+                "dof_vel": 0.02
+              },
+              "normalize_obs": false,
+              "obs": [
+                "base_ang_vel",
+                "projected_gravity",
+                "commands",
+                "dof_pos_obs",
+                "dof_vel",
+                "dof_pos_target",
+                "phase_obs",
+                "phase_frequency"
+              ],
+              "smooth_exploration": false
+            },
+            "algorithm": {
+              "batch_size": 8192,
+              "clip_param": 0.2,
+              "desired_kl": 0.01,
+              "entropy_coef": 0.001,
+              "gamma": 0.99,
+              "lam": 0.95,
+              "learning_rate": 0.001,
+              "lr_range": [
+                2e-05,
+                0.01
+              ],
+              "lr_ratio": 1.5,
+              "max_grad_norm": 1.0,
+              "max_gradient_steps": 24,
+              "rollout_size": 16384,
+              "schedule": "adaptive",
+              "use_clipped_value_loss": true
+            },
+            "critic": {
+              "activation": "elu",
+              "hidden_dims": [
+                128,
+                64
+              ],
+              "normalize_obs": false,
+              "obs": [
+                "base_height",
+                "base_lin_vel",
+                "base_ang_vel",
+                "projected_gravity",
+                "commands",
+                "dof_pos_obs",
+                "dof_vel",
+                "dof_pos_target",
+                "phase_obs",
+                "phase_frequency"
+              ],
+              "reward": {
+                "termination_weight": {
+                  "termination": 0.01
+                },
+                "weights": {
+                  "action_rate": 0.1,
+                  "action_rate2": 0.05,
+                  "ang_vel_xy": 0.01,
+                  "collision": 0.5,
+                  "dof_near_home": 0.0,
+                  "dof_pos_limits": 0.0,
+                  "dof_vel": 0.0,
+                  "feet_contact_forces": 0.0,
+                  "lin_vel_z": 0.0,
+                  "min_base_height": 0.5,
+                  "orientation": 1.0,
+                  "paired_contact": 3.0,
+                  "reference_traj": 3.0,
+                  "stand_still": 0.0,
+                  "swing_contact": 0.0,
+                  "torques": 5e-06,
+                  "tracking_ang_vel": 4.0,
+                  "tracking_lin_vel": 4.0,
+                  "trot_support": 0.0
+                }
+              }
+            },
+            "log_dir": "/home/kelvin/BigRedGym/logs/go2_final_staged_noise_scale_4p00_seed_42/staged_research_v2",
+            "logging": {
+              "enable_local_saving": true
+            },
+            "runner": {
+              "algorithm_class_name": "PPO2",
+              "checkpoint": -1,
+              "device": "cpu",
+              "experiment_name": "go2_final_staged_noise_scale_4p00_seed_42",
+              "load_run": -1,
+              "max_iterations": 400,
+              "policy_class_name": "ActorCritic",
+              "resume": false,
+              "resume_path": null,
+              "run_name": "staged_research_v2",
+              "save_interval": 25
+            },
+            "runner_class_name": "OnPolicyRunner",
+            "seed": 42
+          },
+          "actuated_joint_names": [
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint"
+          ],
+          "joint_limits_rad": [
+            [
+              -1.0471999645233154,
+              1.0471999645233154
+            ],
+            [
+              -1.5707999467849731,
+              3.4907000064849854
+            ],
+            [
+              -2.7227001190185547,
+              -0.8377599716186523
+            ],
+            [
+              -1.0471999645233154,
+              1.0471999645233154
+            ],
+            [
+              -1.5707999467849731,
+              3.4907000064849854
+            ],
+            [
+              -2.7227001190185547,
+              -0.8377599716186523
+            ],
+            [
+              -1.0471999645233154,
+              1.0471999645233154
+            ],
+            [
+              -0.5235999822616577,
+              4.537899971008301
+            ],
+            [
+              -2.7227001190185547,
+              -0.8377599716186523
+            ],
+            [
+              -1.0471999645233154,
+              1.0471999645233154
+            ],
+            [
+              -0.5235999822616577,
+              4.537899971008301
+            ],
+            [
+              -2.7227001190185547,
+              -0.8377599716186523
+            ]
+          ],
+          "asset_sha256": "bdc3025ed710f451fa97c944a5255df863c726920f7e9a82abfb194a29df979f",
+          "command_probabilities": [
+            {
+              "command": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "probability": 0.2
+            },
+            {
+              "command": [
+                0.5,
+                0.0,
+                0.0
+              ],
+              "probability": 0.4
+            },
+            {
+              "command": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "probability": 0.4
+            }
+          ]
+        }
+      }
+    },
+    "transition": {
+      "iteration": 200,
+      "mode": "same_runner",
+      "adaptive_learning_rate": 0.00022781250000000012,
+      "actor_learning_rates": [
+        0.00022781250000000012
+      ],
+      "critic_learning_rates": [
+        0.001
+      ],
+      "checkpoint_sha256": "6f7556d762837cf1078231571f9d993bca3d4f705d7bf946f51ee9bd0696e67b"
+    }
+  },
+  "completed_at": "2026-11-26T09:22:52.912198+00:00"
+}

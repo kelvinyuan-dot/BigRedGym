@@ -8,19 +8,27 @@ needed on the robot.
 
 - **Custom config:** `go2_deploy/custom_implementation/go2trot_base.py`. This is
   the only Python file we changed for deployment.
-- **Policies:** 14 runs, all trained as task `go2trot` for 400 iterations. They
-  are saved as `logs/go2_final_staged_<condition>_seed_<42|43>/staged_research_v2/model_400.pt`,
-  with the env snapshot in `files/gym/envs/` next to the checkpoint. To export
-  one, copy its run folder to `logs/go2trot/<run_name>/`. We will say which
-  policies we want to test when we book.
+- **Policies to test:** three runs, committed in this branch under
+  `logs/go2trot/`, each with `model_400.pt`, its `files/gym/envs/` snapshot
+  and our training manifest (`friction_experiment.json`). All were trained as
+  task `go2trot` for 400 iterations.
 
-| Training condition | Run prefix |
-|---|---|
-| Baseline (friction 1.25) | `go2_final_staged_baseline` |
-| Friction [0.6, 1.25] | `go2_final_staged_friction_lb_0p60` |
-| Friction [0.4, 1.25] | `go2_final_staged_friction_lb_0p40` |
-| Friction [0.2, 1.25] | `go2_final_staged_friction_lb_0p20` |
-| Observation noise 1× / 2× / 4× | `go2_final_staged_noise_scale_1p00` / `2p00` / `4p00` |
+| Policy | Training condition | Run name |
+|---|---|---|
+| Baseline | friction 1.25, no noise | `go2_final_staged_baseline_seed_42` |
+| Friction-randomized | friction [0.2, 1.25], no noise | `go2_final_staged_friction_lb_0p20_seed_42` |
+| Noise-randomized | friction 1.25, 4× observation noise | `go2_final_staged_noise_scale_4p00_seed_42` |
+
+```bash
+uv run --frozen python scripts/export_go2_policy.py --task go2trot --name baseline --run_name go2_final_staged_baseline_seed_42
+uv run --frozen python scripts/export_go2_policy.py --task go2trot --name friction_0p20 --run_name go2_final_staged_friction_lb_0p20_seed_42
+uv run --frozen python scripts/export_go2_policy.py --task go2trot --name noise_4x --run_name go2_final_staged_noise_scale_4p00_seed_42
+```
+
+  We tested all three exports on this branch. The `files/gym/envs/` snapshots
+  are copies of `gym/envs/` from commit `98affdd`. That folder is unchanged
+  since our training runs, because all our changes are applied at runtime from
+  `experiments/go2_friction/`. Our original archive only had the checkpoints.
 
 ## Differences from the go2trot template
 
